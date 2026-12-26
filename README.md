@@ -1,19 +1,19 @@
-![Build Status](https://app.travis-ci.com/kabeleced77/dom.svg?branch=master)
+[![CI](https://github.com/kabeleced77/dom/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/kabeleced77/dom/actions/workflows/ci.yml)
 
 # @kabeleced/dom
 
 This package offers interfaces for [TypeScript](https://www.typescriptlang.org/) and implementations for TypeScript and JavaScript helping to interact with the [Document Object Model](https://www.w3.org/DOM/#what) (DOM).
 
-Its main goal is to provide interfaces and implementations used by a TypeScript application like following small example:
+Its main goal is to provide interfaces and implementations used by a TypeScript application, as in the following small example:
 ```HTML
-// exmple DOM
-<p id="test-id" /p>
+<!-- example DOM -->
+<p id="test-id"></p>
 ```
 ```TypeScript
 // foo.ts
 import { IElementByXPath, ElementByXPath } from '@kabeleced/dom'
 
-function printTagName(elementByXPath: IElementByXPath, dom: Document): void {
+function printTagName(elementByXPath: IElementByXPath<Element>, dom: Document): void {
   const element = elementByXPath.element(dom);
   if(element.length > 0) {
     console.log(`Tag name of element by XPath '${elementByXPath.xPath()}': '${element[0].tagName}'.`);
@@ -43,7 +43,7 @@ This section provides an overview of the interfaces of this package.
 ### `IElement<TElement extends Element>`
 Interface describing a type accessing a DOM element of any type based on `Element`.
 
-The actual method returning the wanted element`IElement.element()` specifies as return type `Array<TElement>`. This is to prevent returning something like `null` in case of no element is available. In this case the returned array would be empty otherwise it would contain the actual element. 
+The actual method returning the wanted element `IElement.element()` specifies as return type `Array<TElement>`. This is to prevent returning something like `null` in case of no element is available. In this case the returned array would be empty otherwise it would contain the actual element. 
 
 ### `IElements<TElement extends Element>`
 Interface describing a type accessing a list of DOM elements of any type based on `Element`.
@@ -65,7 +65,7 @@ Provides a wrapper of the function `document.getElementById()` accessing a DOM e
 
 Assume you have following simple `DOM`:
 ```HTML
-<p id = "test-id" /p>
+<p id="test-id"></p>
 ```
 
 #### Javascript
@@ -81,7 +81,7 @@ console.log('Tag name of element: ' + elementById.element(window.document)[0].ta
 ```
 // output (tag names are always returned upper-cased)
 Id: test-id
-Tag name of Element: P
+Tag name of element: P
 ```
 
 #### TypeScript
@@ -90,7 +90,7 @@ With TypeScript the usage of the interface `IElementById` is possible:
 ```typescript
 import { IElementById, ElementById } from '@kabeleced/dom'
 
-function printTagName(elementById: IElementById, dom: Document): void {
+function printTagName(elementById: IElementById<HTMLElement>, dom: Document): void {
   const element = elementById.element(dom);
   if(element.length > 0) {
     console.log(`Tag name of element by Id '${elementById.id()}': '${element[0].tagName}'.`);
@@ -108,7 +108,7 @@ Provides a wrapper of the function `document.evaluate()` accessing a DOM element
 
 Assume you have following simple `DOM`:
 ```HTML
-<p id = "test-id" /p>
+<p id="test-id"></p>
 ```
 
 #### Javascript
@@ -124,7 +124,7 @@ console.log('Tag name of element: ' + elementByXpath.element(window.document)[0]
 ```
 // output (tag names are always returned upper-cased)
 XPath: //*[@id="test-id"]
-Tag name of Element: P
+Tag name of element: P
 ```
 
 #### TypeScript
@@ -133,7 +133,7 @@ With TypeScript the usage of the interface `IElementByXPath` is possible:
 ```typescript
 import { IElementByXPath, ElementByXPath } from '@kabeleced/dom'
 
-function printTagName(elementByXPath: IElementByXPath, dom: Document): void {
+function printTagName(elementByXPath: IElementByXPath<Element>, dom: Document): void {
   const element = elementByXPath.element(dom);
   if(element.length > 0) {
     console.log(`Tag name of element by XPath '${elementByXPath.xPath()}': '${element[0].tagName}'.`);
@@ -155,60 +155,61 @@ Assume you have following simple `DOM`:
 <div class="outer" name="div-01">
   <div class="inner" name="div-01-01">
     <div class="inner" name="div-01-01-01">
-      <p /p>
-    /<div>
-  /<div>
+      <p></p>
+    </div>
+  </div>
   <div class="inner" name="div-01-02">
-    <p /p>
-  /<div>
-<div name="div-01">
+    <p></p>
+  </div>
+</div>
 ```
 
 #### Javascript
 
 ```javascript
-const ElementsByXpath = require('@kabeleced/dom').ElementsByXPath;
+const ElementsByXPath = require('@kabeleced/dom').ElementsByXPath;
 
-const elementsByXpath = new ElementsByXpath('//*[@class="inner"]');
+const elementsByXPath = new ElementsByXPath('//*[@class="inner"]');
+const elements = elementsByXPath.elements(window.document);
 
-console.log('XPath: ' + elementsByXpath.xPath());
-console.log('Number of found elements: ' + elementsByXpath.elements(window.document).length);
-console.log('Tag name of 2nd element: ' + elementsByXpath.element(window.document)[1].tagName);
-console.log('Class name of 2nd element: ' + elementsByXpath.element(window.document)[1].className);
-console.log('Value of attribute "name" of 2nd element: ' + elementsByXpath.element(window.document)[1].getAttribute('name');
+console.log('XPath: ' + elementsByXPath.xPath());
+console.log('Number of found elements: ' + elements.length);
+console.log('Tag name of 2nd element: ' + elements[1].tagName);
+console.log('Class name of 2nd element: ' + elements[1].className);
+console.log('Value of attribute "name" of 2nd element: ' + elements[1].getAttribute('name'));
 ```
 ```
 // output (tag names are always returned upper-cased)
-XPath: //*[@id="test-id"]
+XPath: //*[@class="inner"]
 Number of found elements: 3
-Tag name of 2nd element: P
+Tag name of 2nd element: DIV
 Class name of 2nd element: inner
 Value of attribute "name" of 2nd element: div-01-01-01
 ```
 
 #### TypeScript
 
-With TypeScript the usage of the interface `IElementByXPath` is possible:
+With TypeScript the usage of the interface `IElementsByXPath` is possible:
 ```typescript
-import { IElementByXPath, ElementByXPath } from '@kabeleced/dom'
+import { IElementsByXPath, ElementsByXPath } from '@kabeleced/dom'
 
-function printElementInformation(elementsByXPath: IElementsByXPath, dom: Document, index: number): void {
-  const elements = elementsByXPath.element(dom);
-  if(element.length >= index) {
-    const xPath = elementByXPath.xPath();
-    console.log(`Tag name of ${index+1}. element by XPath '${xPath}': '${element[index].tagName}'.`);
-    console.log(`Class name of ${index+1}. element by XPath '${xPath}': '${element[index].className}'.`);
-    console.log(`Value of attribute "name" of ${index+1}. element by XPath '${xPath}': '${element[index].getAttribute('name')}'.`);
+function printElementInformation(elementsByXPath: IElementsByXPath<Element>, dom: Document, index: number): void {
+  const elements = elementsByXPath.elements(dom);
+  if(elements.length > index) {
+    const xPath = elementsByXPath.xPath();
+    console.log(`Tag name of element ${index+1} by XPath '${xPath}': '${elements[index].tagName}'.`);
+    console.log(`Class name of element ${index+1} by XPath '${xPath}': '${elements[index].className}'.`);
+    console.log(`Value of attribute "name" of element ${index+1} by XPath '${xPath}': '${elements[index].getAttribute('name')}'.`);
   }
 }
 
-printTagName(new ElementByXPath('//*[@id="test-id"]'), window.document, 1);
+printElementInformation(new ElementsByXPath('//*[@class="inner"]'), window.document, 1);
 ```
 ```
 // output (tag names are always returned upper-cased)
-Tag name of 2. element by XPath '//*[@id="test-id"]': 'P'.
-Class name of 2. element by XPath '//*[@id="test-id"]': 'inner'.
-Value of attribute "name" of 2. element by XPath '//*[@id="test-id"]': 'div-01-01-01'.
+Tag name of element 2 by XPath '//*[@class="inner"]': 'DIV'.
+Class name of element 2 by XPath '//*[@class="inner"]': 'inner'.
+Value of attribute "name" of element 2 by XPath '//*[@class="inner"]': 'div-01-01-01'.
 ```
 ## Test
 
