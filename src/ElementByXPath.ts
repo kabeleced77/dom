@@ -1,7 +1,8 @@
 import { IElementByXPath } from './IElementByXPath'
 
-export class ElementByXPath<TElement extends Element>
-  implements IElementByXPath<TElement> {
+export class ElementByXPath<
+  TElement extends Element,
+> implements IElementByXPath<TElement> {
   private foundElement: Array<TElement>
 
   /**

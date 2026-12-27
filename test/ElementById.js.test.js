@@ -5,7 +5,7 @@ const ElementById = require('../dist/index.js').ElementById
 
 describe('ElementById function test', () => {
   let dom
-  before(function() {
+  before(function () {
     dom = new JSDOM(`<p id = "test-id"/p>`)
   })
 
