@@ -1,7 +1,8 @@
 import { IElementById } from './IElementById'
 
-export class ElementById<TElement extends HTMLElement>
-  implements IElementById<TElement> {
+export class ElementById<
+  TElement extends HTMLElement,
+> implements IElementById<TElement> {
   private foundElement: Array<TElement>
 
   /**

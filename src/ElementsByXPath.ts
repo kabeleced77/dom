@@ -1,7 +1,8 @@
 import { IElementsByXPath } from './IElementsByXPath'
 
-export class ElementsByXPath<TElement extends Element>
-  implements IElementsByXPath<TElement> {
+export class ElementsByXPath<
+  TElement extends Element,
+> implements IElementsByXPath<TElement> {
   private foundElements: Array<TElement>
 
   /**
@@ -31,8 +32,10 @@ export class ElementsByXPath<TElement extends Element>
         null,
       )
       for (let i = 0, length = firstNode.snapshotLength; i < length; ++i) {
-        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-        this.foundElements.push(firstNode.snapshotItem(i)! as TElement)
+        const node = firstNode.snapshotItem(i)
+        if (node) {
+          this.foundElements.push(node as TElement)
+        }
       }
     }
     return this.foundElements
