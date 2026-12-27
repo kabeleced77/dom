@@ -132,6 +132,6 @@ Use npm trusted publishing (OIDC), so no token is stored in GitHub. npm revoked 
 ## 6. Steps
 
 1. Done: `ci.yml` added, `.travis.yml` removed, README corrected.
-2. Add the package check and `release.yml`, then configure npm and GitHub.
+2. Add the package check (`scripts/`) and `release.yml`; configure npm and GitHub.
 3. Enable version updates with `dependabot.yml`.
 4. Later: upgrade the toolchain, remove duplicate tests, revisit caching.
