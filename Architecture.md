@@ -16,7 +16,7 @@ test/           Mocha/Chai tests with jsdom, each suite in .js and .ts
 dist/           build output, the only content of the published package
                 (besides package.json, README, LICENSE)
 tsconfig.json   compiler settings
-.eslintrc.js    ESLint + Prettier rules
+eslint.config.js ESLint + Prettier rules
 .github/        CI workflow (GitHub Actions, build and test)
 ```
 

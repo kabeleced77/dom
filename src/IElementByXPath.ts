@@ -5,7 +5,8 @@ import { IElement } from './IElement'
  *
  * Type <T> determines the actual type of the elements.
  */
-export interface IElementByXPath<TElement extends Element>
-  extends IElement<TElement> {
+export interface IElementByXPath<
+  TElement extends Element,
+> extends IElement<TElement> {
   xPath(): string
 }

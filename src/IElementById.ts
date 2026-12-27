@@ -5,7 +5,8 @@ import { IElement } from './IElement'
  *
  * Type <T> determines the actual type of the elements.
  */
-export interface IElementById<TElement extends Element>
-  extends IElement<TElement> {
+export interface IElementById<
+  TElement extends Element,
+> extends IElement<TElement> {
   id(): string
 }
