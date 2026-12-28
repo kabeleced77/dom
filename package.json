@@ -50,7 +50,7 @@
     "prettier": "^3.10.3",
     "sinon-chrome": "^3.0.1",
     "ts-node": "^10.9.2",
-    "typescript": "~5.9",
+    "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0"
   }
 }
