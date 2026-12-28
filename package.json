@@ -35,7 +35,7 @@
   "homepage": "https://github.com/kabeleced77/dom#readme",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/chai": "^4.2.9",
+    "@types/chai": "^5.2.3",
     "@types/jsdom": "^21.1.7",
     "@types/mocha": "^10.0.10",
     "@types/node": "^24.19.5",
