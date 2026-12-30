@@ -8,7 +8,6 @@ updates:
     ignore:
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
-    ignore:
       - dependency-name: "typescript"
         versions: [">=6.1"]
   - package-ecosystem: github-actions
